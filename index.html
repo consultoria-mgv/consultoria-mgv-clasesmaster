@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de Higiene Ocupacional — Unidades 2 & 3 | Maestría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #0a0e14;
+  --bg2: #0f1520;
+  --bg3: #141c2a;
+  --surface: #1a2235;
+  --surface2: #1f2a40;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+
+  --teal: #00c9a7;
+  --teal-dim: rgba(0,201,167,0.15);
+  --teal-glow: rgba(0,201,167,0.08);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.15);
+  --rose: #f43f5e;
+  --rose-dim: rgba(244,63,94,0.15);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.15);
+  --violet: #8b5cf6;
+  --violet-dim: rgba(139,92,246,0.15);
+
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+
+  --display: 'Playfair Display', serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --r: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body { font-family: var(--body); background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 5rem 2rem 4rem;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 100%);
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  animation: pulse 6s ease-in-out infinite;
+}
+.orb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,201,167,0.06) 0%, transparent 70%); top: -200px; right: -100px; }
+.orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(245,158,11,0.05) 0%, transparent 70%); bottom: -100px; left: -80px; animation-delay: -3s; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.08); opacity:0.7; } }
+
+.hero-inner { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; width: 100%; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+  color: var(--teal); text-transform: uppercase;
+  border: 1px solid rgba(0,201,167,0.25); padding: 5px 14px; border-radius: 20px;
+  background: var(--teal-glow); margin-bottom: 2rem;
+}
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+
+.hero h1 {
+  font-family: var(--display); font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--teal) 0%, #00e5c5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.hero-sub { font-size: 1rem; color: var(--text2); max-width: 620px; margin-bottom: 2.5rem; line-height: 1.8; }
+
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+.chip {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
+  padding: 4px 12px; border-radius: 4px; font-weight: 600;
+}
+.chip-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,201,167,0.2); }
+.chip-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.chip-rose { background: var(--rose-dim); color: var(--rose); border: 1px solid rgba(244,63,94,0.2); }
+.chip-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+
+.hero-units { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:620px){ .hero-units { grid-template-columns: 1fr; } }
+
+.unit-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 1.5rem; cursor: pointer;
+  transition: all 0.25s; position: relative; overflow: hidden;
+  text-decoration: none;
+}
+.unit-card::before {
+  content: ''; position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.25s;
+}
+.unit-card.u2::before { background: linear-gradient(135deg, rgba(0,201,167,0.08), transparent); }
+.unit-card.u3::before { background: linear-gradient(135deg, rgba(245,158,11,0.08), transparent); }
+.unit-card:hover { transform: translateY(-3px); border-color: var(--border2); box-shadow: var(--shadow-lg); }
+.unit-card:hover::before { opacity: 1; }
+.unit-num { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.u2 .unit-num { color: var(--teal); }
+.u3 .unit-num { color: var(--amber); }
+.unit-card h3 { font-family: var(--display); font-size: 1.1rem; color: var(--text); margin-bottom: 0.35rem; }
+.unit-card p { font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════════ */
+.nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(10,14,20,0.92); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 2px;
+  padding: 0 1.5rem; overflow-x: auto;
+}
+.nav-btn {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+  padding: 14px 16px; background: none; border: none; cursor: pointer;
+  color: var(--text3); border-bottom: 2px solid transparent;
+  transition: all 0.15s; white-space: nowrap; font-family: var(--body);
+  font-size: 0.78rem; font-weight: 500;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active-teal { color: var(--teal); border-bottom-color: var(--teal); }
+.nav-btn.active-amber { color: var(--amber); border-bottom-color: var(--amber); }
+.nav-btn.active-rose { color: var(--rose); border-bottom-color: var(--rose); }
+.nav-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════════════════ */
+main { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+.section-anchor { scroll-margin-top: 56px; }
+
+.sec-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 4px;
+  margin-bottom: 1rem; font-weight: 600;
+}
+.sl-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,201,167,0.2); }
+.sl-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.sl-rose { background: var(--rose-dim); color: var(--rose); border: 1px solid rgba(244,63,94,0.2); }
+.sl-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+.sl-violet { background: var(--violet-dim); color: var(--violet); border: 1px solid rgba(139,92,246,0.2); }
+
+.sec-title { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--text); margin-bottom: 0.5rem; line-height: 1.2; }
+.sec-sub { font-size: 0.88rem; color: var(--text2); max-width: 680px; margin-bottom: 2.5rem; line-height: 1.7; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 4rem 0; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════════════════ */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+@media(max-width:700px) { .grid2,.grid3,.grid4 { grid-template-columns: 1fr; } }
+@media(max-width:900px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid4 { grid-template-columns: 1fr 1fr; } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.card-teal { border-top: 2px solid var(--teal); }
+.card-amber { border-top: 2px solid var(--amber); }
+.card-rose { border-top: 2px solid var(--rose); }
+.card-blue { border-top: 2px solid var(--blue); }
+.card-violet { border-top: 2px solid var(--violet); }
+
+.card-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.card h4 { font-weight: 600; font-size: 0.9rem; color: var(--text); margin-bottom: 0.4rem; }
+.card p { font-size: 0.8rem; color: var(--text2); line-height: 1.65; }
+.card ul { padding-left: 1.1rem; font-size: 0.8rem; color: var(--text2); line-height: 1.8; margin-top: 0.4rem; }
+
+.def-block {
+  background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--teal);
+  border-radius: 0 var(--r) var(--r) 0; padding: 1.5rem 2rem; margin-bottom: 1.5rem;
+  position: relative; overflow: hidden;
+}
+.def-block::after { content: '❝'; position: absolute; right: 1.5rem; top: 0.5rem; font-size: 4rem; color: rgba(255,255,255,0.03); font-family: var(--display); }
+.def-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+.def-text { font-family: var(--display); font-size: 1.05rem; color: var(--text); line-height: 1.6; font-style: italic; }
+.def-source { font-size: 0.72rem; color: var(--text3); margin-top: 0.75rem; font-family: var(--mono); }
+.def-block.amber { border-left-color: var(--amber); } .def-block.amber .def-label { color: var(--amber); }
+.def-block.rose { border-left-color: var(--rose); } .def-block.rose .def-label { color: var(--rose); }
+
+.full-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 2rem; margin-bottom: 1.5rem;
+}
+.full-card h3 { font-family: var(--display); font-size: 1.15rem; color: var(--text); margin-bottom: 0.75rem; }
+.full-card p { font-size: 0.84rem; color: var(--text2); line-height: 1.75; margin-bottom: 0.75rem; }
+.full-card p:last-child { margin-bottom: 0; }
+.full-card ul, .full-card ol { padding-left: 1.2rem; font-size: 0.84rem; color: var(--text2); line-height: 1.85; margin-bottom: 0.75rem; }
+.full-card li { margin-bottom: 0.2rem; }
+.full-card strong { color: var(--text); }
+
+/* ═══════════════════════════════════════════════════════════════
+   HIGHLIGHT / CALLOUT
+═══════════════════════════════════════════════════════════════ */
+.callout {
+  display: flex; gap: 12px; padding: 1rem 1.25rem; border-radius: 8px;
+  font-size: 0.82rem; line-height: 1.65; margin-bottom: 1.25rem;
+}
+.callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.c-info { background: var(--blue-dim); border: 1px solid rgba(59,130,246,0.2); color: #93c5fd; }
+.c-warn { background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.2); color: #fcd34d; }
+.c-danger { background: var(--rose-dim); border: 1px solid rgba(244,63,94,0.2); color: #fda4af; }
+.c-success { background: var(--teal-dim); border: 1px solid rgba(0,201,167,0.2); color: #5eead4; }
+
+.highlight-box {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg3) 100%);
+  border: 1px solid var(--border2); border-radius: var(--r);
+  padding: 2rem; margin-bottom: 2rem; position: relative; overflow: hidden;
+}
+.highlight-box::before { content: ''; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(0,201,167,0.06) 0%, transparent 70%); }
+.highlight-box h3 { font-family: var(--display); font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+.highlight-box p { font-size: 0.85rem; color: var(--text2); line-height: 1.75; }
+
+/* ═══════════════════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════════════════ */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stat-c { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem; text-align: center; }
+.stat-num { font-family: var(--display); font-size: 2.4rem; line-height: 1.1; margin-bottom: 3px; }
+.stat-label { font-size: 0.7rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLE
+═══════════════════════════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; border-radius: var(--r); margin-bottom: 1.5rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+thead { background: var(--bg2); }
+thead th { padding: 10px 14px; text-align: left; color: var(--text2); font-weight: 600; font-size: 0.73rem; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid var(--border2); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+tbody tr:hover { background: var(--surface2); }
+tbody td { padding: 10px 14px; color: var(--text2); vertical-align: top; line-height: 1.55; }
+tbody td:first-child { color: var(--text); font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; font-family: var(--mono); }
+.b-teal { background: var(--teal-dim); color: var(--teal); }
+.b-amber { background: var(--amber-dim); color: var(--amber); }
+.b-rose { background: var(--rose-dim); color: var(--rose); }
+.b-blue { background: var(--blue-dim); color: var(--blue); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCORDION
+═══════════════════════════════════════════════════════════════ */
+.acc { margin-bottom: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: none; border: none; cursor: pointer; font-family: var(--body); font-size: 0.87rem; font-weight: 600; color: var(--text); text-align: left; transition: background 0.15s; }
+.acc-head:hover { background: var(--surface2); }
+.acc-arrow { font-size: 0.7rem; color: var(--text3); transition: transform 0.2s; flex-shrink: 0; }
+.acc.open .acc-arrow { transform: rotate(180deg); }
+.acc-body { display: none; padding: 0 1.25rem 1.25rem; font-size: 0.83rem; color: var(--text2); line-height: 1.75; }
+.acc.open .acc-body { display: block; }
+.acc-body ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+.acc-body li { margin-bottom: 0.35rem; }
+.acc-body p { margin-bottom: 0.6rem; }
+.acc-body strong { color: var(--text); }
+
+/* ═══════════════════════════════════════════════════════════════
+   STEPS
+═══════════════════════════════════════════════════════════════ */
+.step-list { list-style: none; counter-reset: steps; padding: 0; }
+.step-list li { counter-increment: steps; display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+.step-list li::before {
+  content: counter(steps);
+  display: flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; border-radius: 50%;
+  font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;
+  font-family: var(--mono);
+}
+.steps-teal li::before { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,201,167,0.3); }
+.steps-amber li::before { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.steps-rose li::before { background: var(--rose-dim); color: var(--rose); border: 1px solid rgba(244,63,94,0.3); }
+.step-content { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+.step-content strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CASE STUDY
+═══════════════════════════════════════════════════════════════ */
+.case { border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; border: 1px solid var(--border2); }
+.case-head { padding: 1.25rem 1.75rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+.case-head.teal { background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(0,201,167,0.05)); border-bottom: 1px solid rgba(0,201,167,0.2); }
+.case-head.amber { background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05)); border-bottom: 1px solid rgba(245,158,11,0.2); }
+.case-head.rose { background: linear-gradient(135deg, rgba(244,63,94,0.15), rgba(244,63,94,0.05)); border-bottom: 1px solid rgba(244,63,94,0.2); }
+.case-tag { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; font-weight: 700; }
+.ct-teal { background: var(--teal-dim); color: var(--teal); }
+.ct-amber { background: var(--amber-dim); color: var(--amber); }
+.ct-rose { background: var(--rose-dim); color: var(--rose); }
+.case-title { font-family: var(--display); font-size: 1rem; color: var(--text); margin-top: 0.4rem; }
+.case-meta { font-size: 0.73rem; color: var(--text3); font-family: var(--mono); margin-top: 2px; }
+.case-body { background: var(--surface); padding: 1.75rem; }
+.case-body h4 { font-size: 0.85rem; font-weight: 700; color: var(--text); margin: 1.25rem 0 0.5rem; }
+.case-body h4:first-child { margin-top: 0; }
+.case-body p { font-size: 0.83rem; color: var(--text2); line-height: 1.75; margin-bottom: 0.65rem; }
+.case-body ol, .case-body ul { padding-left: 1.2rem; font-size: 0.83rem; color: var(--text2); line-height: 1.85; margin-bottom: 0.75rem; }
+.case-lesson { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.25rem; font-size: 0.8rem; color: var(--text2); }
+.case-lesson strong { color: var(--amber); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FORMULA / CODE
+═══════════════════════════════════════════════════════════════ */
+.formula {
+  background: var(--bg); border: 1px solid var(--border2); border-radius: 8px;
+  padding: 1.25rem 1.5rem; font-family: var(--mono); font-size: 0.85rem;
+  color: var(--teal); letter-spacing: 0.04em; margin: 1rem 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+}
+.formula .f-main { font-size: 1rem; font-weight: 600; color: var(--text); }
+.formula .f-note { font-size: 0.72rem; color: var(--text3); font-family: var(--body); display: block; margin-top: 0.4rem; }
+
+.code-block {
+  background: var(--bg); border: 1px solid var(--border2); border-radius: 8px;
+  padding: 1.25rem 1.5rem; font-family: var(--mono); font-size: 0.78rem;
+  color: var(--text2); margin: 1rem 0; overflow-x: auto;
+  line-height: 1.7; white-space: pre;
+}
+.code-block .k { color: var(--teal); }
+.code-block .v { color: var(--amber); }
+.code-block .c { color: var(--text3); }
+
+/* ═══════════════════════════════════════════════════════════════
+   INTERACTIVE CALC
+═══════════════════════════════════════════════════════════════ */
+.calc-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; }
+.calc-header { background: var(--bg2); padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.calc-header h3 { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.calc-body { padding: 1.5rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; margin-bottom: 1rem; }
+.field label { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text2); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); }
+.field input, .field select {
+  width: 100%; padding: 9px 12px; border-radius: 7px;
+  border: 1px solid var(--border2); background: var(--bg2);
+  font-family: var(--body); font-size: 0.84rem; color: var(--text);
+  transition: border-color 0.15s;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--teal); }
+.btn { padding: 10px 22px; border-radius: 7px; border: none; font-family: var(--body); font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
+.btn-teal { background: var(--teal); color: #0a0e14; }
+.btn-teal:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-amber { background: var(--amber); color: #0a0e14; }
+.btn-amber:hover { filter: brightness(1.1); }
+.calc-result { display: none; background: var(--bg2); border: 1px solid var(--border2); border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+.calc-result.show { display: block; }
+.result-val { font-family: var(--display); font-size: 1.6rem; }
+.result-msg { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════════════════════════════ */
+.quiz-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.quiz-header { background: var(--bg2); padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.quiz-header h2 { font-family: var(--display); font-size: 1.1rem; color: var(--text); }
+.quiz-prog { font-family: var(--mono); font-size: 0.7rem; color: var(--text3); }
+.quiz-body { padding: 2rem; }
+.quiz-q { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 1.25rem; line-height: 1.55; }
+.quiz-context { font-size: 0.8rem; color: var(--text3); margin-bottom: 1.25rem; background: var(--bg2); border: 1px solid var(--border); padding: 0.75rem 1rem; border-radius: 7px; line-height: 1.65; }
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+.quiz-opt {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+  border-radius: 8px; border: 1.5px solid var(--border2); cursor: pointer;
+  font-size: 0.84rem; color: var(--text2); background: var(--bg2);
+  transition: all 0.15s; line-height: 1.5;
+}
+.quiz-opt:hover { border-color: var(--teal); color: var(--text); }
+.quiz-opt.selected { border-color: var(--teal); color: var(--text); background: var(--teal-dim); }
+.quiz-opt.correct { border-color: var(--teal); background: var(--teal-dim); color: #5eead4; }
+.quiz-opt.wrong { border-color: var(--rose); background: var(--rose-dim); color: #fda4af; }
+.quiz-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; }
+.quiz-feedback { display: none; padding: 0.9rem 1.1rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 1rem; line-height: 1.65; }
+.quiz-feedback.show { display: block; }
+.qf-ok { background: var(--teal-dim); border: 1px solid rgba(0,201,167,0.25); color: #5eead4; }
+.qf-fail { background: var(--rose-dim); border: 1px solid rgba(244,63,94,0.25); color: #fda4af; }
+.quiz-nav { display: flex; gap: 8px; }
+.qbtn { padding: 9px 20px; border-radius: 7px; border: none; font-family: var(--body); font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
+.qbtn-p { background: var(--teal); color: #0a0e14; }
+.qbtn-p:hover { filter: brightness(1.1); }
+.qbtn-s { background: var(--surface2); color: var(--text2); border: 1px solid var(--border2); }
+.qbtn-s:hover { border-color: var(--border); color: var(--text); }
+.qbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+.quiz-score { display: none; text-align: center; padding: 2.5rem; }
+.quiz-score.show { display: block; }
+.score-ring { width: 100px; height: 100px; border-radius: 50%; border: 4px solid; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.score-val { font-family: var(--display); font-size: 2rem; }
+.score-title { font-family: var(--display); font-size: 1.4rem; color: var(--text); margin-bottom: 0.5rem; }
+.score-msg { font-size: 0.84rem; color: var(--text2); margin-bottom: 1.5rem; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════════════════════════ */
+.bar-row { margin-bottom: 10px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.77rem; margin-bottom: 4px; }
+.bar-label span:first-child { color: var(--text); font-weight: 500; }
+.bar-label span:last-child { color: var(--text3); font-family: var(--mono); }
+.bar-track { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s ease; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Maestría en Higiene Ocupacional — Módulo Fundamentos</div>
+    <h1>Fundamentos <em>Científicos</em><br>y Legales de la<br>Higiene Ocupacional</h1>
+    <p class="hero-sub">Material académico de posgrado con casos reales, ejercicios paso a paso y evaluación diagnóstica. Basado en normatividad mexicana (LFT, NOM-STPS, IMSS) y estándares internacionales (OIT, WHO, NIOSH, OSHA).</p>
+    <div class="hero-chips">
+      <span class="chip chip-teal">Estadística Ocupacional</span>
+      <span class="chip chip-teal">Epidemiología Laboral</span>
+      <span class="chip chip-teal">Toxicología Industrial</span>
+      <span class="chip chip-amber">LFT · NOM-STPS</span>
+      <span class="chip chip-amber">OSHA · OIT · WHO</span>
+      <span class="chip chip-rose">Evaluación Final</span>
+    </div>
+    <div class="hero-units">
+      <a href="#unidad2" class="unit-card u2">
+        <div class="unit-num">Unidad 2</div>
+        <h3>Fundamentos Científicos</h3>
+        <p>Estadística descriptiva e inferencial, epidemiología ocupacional y toxicología industrial aplicadas a la salud del trabajador.</p>
+      </a>
+      <a href="#unidad3" class="unit-card u3">
+        <div class="unit-num">Unidad 3</div>
+        <h3>Fundamentos Legales</h3>
+        <p>Marco legal mexicano, impacto económico de los riesgos de trabajo y comparación con estándares OSHA, OIT y WHO.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ NAV ══════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active-teal" onclick="scrollTo('#estadistica')"><span class="nav-dot" style="background:var(--teal)"></span>Estadística</button>
+    <button class="nav-btn active-teal" onclick="scrollTo('#epidemiologia')"><span class="nav-dot" style="background:var(--teal)"></span>Epidemiología</button>
+    <button class="nav-btn active-teal" onclick="scrollTo('#toxicologia')"><span class="nav-dot" style="background:var(--teal)"></span>Toxicología</button>
+    <button class="nav-btn active-amber" onclick="scrollTo('#legislacion')"><span class="nav-dot" style="background:var(--amber)"></span>Legislación MX</button>
+    <button class="nav-btn active-amber" onclick="scrollTo('#costo-economico')"><span class="nav-dot" style="background:var(--amber)"></span>Costo Económico</button>
+    <button class="nav-btn active-amber" onclick="scrollTo('#estandares')"><span class="nav-dot" style="background:var(--amber)"></span>OSHA/OIT/WHO</button>
+    <button class="nav-btn active-rose" onclick="scrollTo('#evaluacion')"><span class="nav-dot" style="background:var(--rose)"></span>Evaluación</button>
+  </div>
+</nav>
+
+<!-- ═══════ MAIN ═════════════════════════════════════════════════ -->
+<main>
+
+<!-- ══════════════════════════════════════════════════════════════
+     UNIDAD 2: FUNDAMENTOS CIENTÍFICOS
+══════════════════════════════════════════════════════════════ -->
+<div id="unidad2" class="section-anchor">
+  <div class="sec-label sl-teal">📐 Unidad 2</div>
+  <h2 class="sec-title">Fundamentos Científicos<br>de la Higiene Ocupacional</h2>
+  <p class="sec-sub">La higiene ocupacional basa su práctica en tres disciplinas científicas fundamentales: la estadística —para medir y cuantificar—, la epidemiología —para identificar patrones de enfermedad— y la toxicología —para comprender los mecanismos de daño por agentes químicos y físicos.</p>
+</div>
+
+<!-- ─── ESTADÍSTICA ──────────────────────────────────────────── -->
+<div id="estadistica" class="section-anchor" style="margin-top:0">
+  <div class="sec-label sl-teal">📊 Subtema 2.1</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Estadística en la Salud Ocupacional</h3>
+  <p class="sec-sub">La estadística es el lenguaje universal para cuantificar la exposición, evaluar la eficacia de los controles y comunicar el riesgo a las partes interesadas.</p>
+
+  <div class="def-block">
+    <div class="def-label">Definición — OPS/OMS 2022</div>
+    <div class="def-text">"La bioestadística aplicada a la salud ocupacional es la ciencia que permite recopilar, organizar, analizar e interpretar datos relativos a la salud de los trabajadores con el fin de identificar, evaluar y controlar los factores de riesgo presentes en el ambiente laboral."</div>
+    <div class="def-source">Organización Panamericana de la Salud | PAHO/WHO, Módulo de Bioestadística Ocupacional, 2022</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-teal">
+      <div class="card-icon">📈</div>
+      <h4>Estadística Descriptiva</h4>
+      <p>Resume y organiza los datos de una población o muestra. En higiene ocupacional describe la exposición de los trabajadores.</p>
+      <ul>
+        <li><strong>Medidas de tendencia central:</strong> Media aritmética, mediana, moda de los niveles de exposición</li>
+        <li><strong>Medidas de dispersión:</strong> Desviación estándar, varianza, rango intercuartílico</li>
+        <li><strong>Distribución de frecuencias:</strong> Histogramas de concentraciones de agentes químicos</li>
+        <li><strong>Percentiles:</strong> P95 de exposición al ruido para comparar con VLE</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <div class="card-icon">🔬</div>
+      <h4>Estadística Inferencial</h4>
+      <p>Permite generalizar conclusiones de una muestra hacia la población trabajadora total, con cuantificación de incertidumbre.</p>
+      <ul>
+        <li><strong>Pruebas de hipótesis:</strong> t de Student, ANOVA para comparar grupos expuestos</li>
+        <li><strong>Intervalos de confianza:</strong> IC 95% en la estimación de riesgos</li>
+        <li><strong>Regresión logística:</strong> Identificar predictores de enfermedad laboral</li>
+        <li><strong>Regresión de Cox:</strong> Análisis de supervivencia en estudios de seguimiento</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CASO ESTADÍSTICA -->
+  <div class="case">
+    <div class="case-head teal">
+      <div>
+        <div class="case-tag ct-teal">EJERCICIO PASO A PASO</div>
+        <div class="case-title">Análisis estadístico de exposición al ruido — Planta manufacturera</div>
+        <div class="case-meta">Aplicación de estadística descriptiva e inferencial | NOM-011-STPS-2001 / ISO 9612:2009</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <h4>Contexto del caso</h4>
+      <p>Una planta de manufactura metálica en Tlalnepantla, Edo. de México, tomó 12 mediciones de ruido en el puesto de operador de prensa (dB[A] en jornada de 8 h): <strong>87, 92, 88, 95, 89, 91, 94, 88, 93, 90, 86, 92</strong>. El VLE de la NOM-011-STPS-2001 es de 90 dB(A) para 8 h.</p>
+
+      <h4>Paso 1: Estadística descriptiva</h4>
+      <div class="code-block"><span class="c">/* Datos (dB[A]): */</span>
+<span class="k">n</span>     = 12 mediciones
+<span class="k">Suma</span>  = 87+92+88+95+89+91+94+88+93+90+86+92 = 1085
+<span class="k">Media</span> (x̄) = 1085 / 12 = <span class="v">90.4 dB(A)</span>
+
+<span class="c">/* Desviación estándar (s): */</span>
+Suma(xi - x̄)² = 69.68
+<span class="k">s</span> = √(69.68 / 11) = <span class="v">2.52 dB(A)</span>
+
+<span class="c">/* Percentil 95 (P95): Ordenados: 86,87,88,88,89,90,91,92,92,93,94,95 */</span>
+<span class="k">P95</span> = Posición 0.95×12 = 11.4 → valor ≈ <span class="v">94.6 dB(A)</span></div>
+
+      <h4>Paso 2: Prueba de hipótesis (t de una muestra)</h4>
+      <p>¿La exposición media supera significativamente el VLE de 90 dB(A)? (α = 0.05)</p>
+      <div class="formula">
+        <div>
+          <span class="f-main">t = (x̄ − μ₀) / (s / √n) = (90.4 − 90) / (2.52 / √12) = 0.4 / 0.728 = <strong>0.55</strong></span>
+          <span class="f-note">gl = n−1 = 11 | t crítico (bilateral, α=0.05) = 2.201 | Como 0.55 &lt; 2.201 → No se rechaza H₀</span>
+        </div>
+      </div>
+      <div class="callout c-warn"><span class="callout-icon">⚠️</span><div><strong>Interpretación académica:</strong> La media no supera estadísticamente el VLE, PERO el P95 = 94.6 dB(A) sí lo supera. La normatividad mexicana (NOM-011) evalúa la dosis completa, no solo la media. Esto ilustra por qué se requiere análisis distribucional completo, no solo la media aritmética.</div></div>
+
+      <h4>Paso 3: Intervalo de confianza al 95%</h4>
+      <div class="formula"><span class="f-main">IC₉₅% = x̄ ± t* × (s/√n) = 90.4 ± 2.201 × 0.728 = [88.8, 92.0] dB(A)</span><span class="f-note">El IC incluye el VLE (90), confirmando incertidumbre. Se requieren más mediciones o controles preventivos por precaución.</span></div>
+
+      <div class="case-lesson">
+        <strong>📌 Conclusión del caso:</strong> Aunque la prueba t no da significancia estadística, el principio de precaución y el P95 > VLE obligan al empleador (NOM-030-STPS-2009) a implementar un Programa de Conservación Auditiva. La estadística es una herramienta de decisión, no de exculpación.
+      </div>
+    </div>
+  </div>
+
+  <!-- INDICADORES CLAVE -->
+  <div class="full-card">
+    <h3>Indicadores estadísticos clave en Salud Ocupacional (NOM / OPS)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Fórmula</th><th>Aplicación en HO</th><th>Referencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tasa de Incidencia de Accidentes</td><td>(Nº accidentes / Total HH trabajadas) × 10⁶</td><td>Comparar peligrosidad entre áreas o empresas</td><td>IMSS / STPS / OSHA 300</td></tr>
+          <tr><td>Tasa de Frecuencia (TF)</td><td>(Nº lesiones / Total HH) × 10⁶</td><td>Benchmarking sectorial (BLS EUA)</td><td>NIOSH / ISO 45001</td></tr>
+          <tr><td>Tasa de Gravedad (TG)</td><td>(Días perdidos / Total HH) × 10⁶</td><td>Medir severidad de los accidentes</td><td>IMSS / OIT</td></tr>
+          <tr><td>Razón de Mortalidad Estandarizada (SMR)</td><td>Muertes observadas / Muertes esperadas</td><td>Estudios de cohorte en higiene industrial</td><td>NIOSH / CDC</td></tr>
+          <tr><td>Odds Ratio (OR)</td><td>(a/c) / (b/d) en tabla 2×2</td><td>Estudios casos-controles de ET</td><td>OPS Epidemiología Laboral</td></tr>
+          <tr><td>Riesgo Relativo (RR)</td><td>Incidencia expuestos / Incidencia no expuestos</td><td>Estudios de cohorte prospectivos</td><td>NIOSH / OIT</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CALCULADORA -->
+  <div class="calc-wrap">
+    <div class="calc-header">
+      <span style="color:var(--teal);font-size:1.1rem">🧮</span>
+      <h3>Calculadora — Tasa de Incidencia y Frecuencia (IMSS/OSHA)</h3>
+    </div>
+    <div class="calc-body">
+      <div class="calc-grid">
+        <div class="field"><label>Nº de accidentes / enfermedades</label><input type="number" id="c-acc" value="5" min="0"></div>
+        <div class="field"><label>Nº de trabajadores</label><input type="number" id="c-trab" value="120" min="1"></div>
+        <div class="field"><label>Horas trabajadas / persona / año</label><input type="number" id="c-horas" value="2080" min="1"></div>
+      </div>
+      <button class="btn btn-teal" onclick="calcStats()">Calcular indicadores</button>
+      <div class="calc-result" id="stats-result">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:0.5rem">
+          <div><div class="result-val" id="r-ti" style="color:var(--teal)">—</div><div class="result-msg">Tasa de Incidencia (×10⁶ HH)</div></div>
+          <div><div class="result-val" id="r-tf" style="color:var(--amber)">—</div><div class="result-msg">Tasa de Frecuencia IMSS (×10⁶ HH)</div></div>
+          <div><div class="result-val" id="r-hh" style="color:var(--text2)">—</div><div class="result-msg">Total horas-hombre trabajadas</div></div>
+        </div>
+        <p id="stats-interp" style="font-size:0.78rem;color:var(--text3);margin-top:0.75rem;font-family:var(--mono)"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── EPIDEMIOLOGÍA ─────────────────────────────────────────── -->
+<hr class="divider">
+<div id="epidemiologia" class="section-anchor">
+  <div class="sec-label sl-teal">🦠 Subtema 2.2</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Epidemiología Ocupacional</h3>
+  <p class="sec-sub">Rama de la epidemiología que estudia la distribución y los determinantes de las enfermedades y lesiones relacionadas con el trabajo, con el fin de formular estrategias de prevención basadas en evidencia.</p>
+
+  <div class="def-block">
+    <div class="def-label">Definición — Last JM, International Epidemiological Association (IEA)</div>
+    <div class="def-text">"La epidemiología ocupacional estudia la distribución y determinantes de la salud en poblaciones de trabajadores expuestos a agentes del ambiente laboral, utilizando ese conocimiento para controlar los problemas de salud derivados del trabajo."</div>
+    <div class="def-source">Dictionary of Epidemiology, 5ª ed. | IEA 2008 | NIOSH Occupational Epidemiology</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-c"><div class="stat-num" style="color:var(--rose)">2.8M</div><div class="stat-label">Muertes laborales/año — OIT 2022</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--amber)">374M</div><div class="stat-label">Lesiones no mortales anuales</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--teal)">40%</div><div class="stat-label">Atribuibles a ENT por trabajo (OMS)</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--blue)">4%</div><div class="stat-label">PIB global perdido por AT/ET</div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card card-teal">
+      <div class="card-icon">🔍</div>
+      <h4>Diseño de Estudios</h4>
+      <ul>
+        <li><strong>Cohorte prospectiva:</strong> Seguimiento de expuestos vs. no expuestos. Gold standard en EO.</li>
+        <li><strong>Casos y controles:</strong> Enfermos vs. sanos. Eficiente para ET raras.</li>
+        <li><strong>Transversal:</strong> Prevalencia en un momento. Útil para vigilancia periódica.</li>
+        <li><strong>Ecológico:</strong> Comparación de tasas entre poblaciones o sectores.</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <div class="card-icon">⚖️</div>
+      <h4>Medidas de Asociación</h4>
+      <ul>
+        <li><strong>RR > 1:</strong> Mayor riesgo en expuestos. Ej: RR=2.4 para asbestosis en industria naval.</li>
+        <li><strong>OR:</strong> Estimación del RR en casos-controles. Válido cuando ET es rara.</li>
+        <li><strong>FRAP:</strong> Fracción de riesgo atribuible poblacional. Cuánto se reduciría si se elimina la exposición.</li>
+        <li><strong>SMR:</strong> Mortalidad observada vs. esperada. Base de estudios NIOSH.</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <div class="card-icon">📋</div>
+      <h4>Vigilancia Epidemiológica</h4>
+      <ul>
+        <li><strong>SIVEPAB:</strong> Sistema de Vigilancia Epidemiológica de Patologías Bucales (IMSS/INSABI)</li>
+        <li><strong>SUIVE:</strong> Sistema Único de Información para Vigilancia Epidemiológica (SSA)</li>
+        <li><strong>BLS-SOII:</strong> Survey of Occupational Injuries and Illnesses (EUA)</li>
+        <li><strong>EUROSTAT:</strong> European Statistics on Accidents at Work (ESAW)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CASO EPIDEMIOLOGÍA -->
+  <div class="case">
+    <div class="case-head teal">
+      <div>
+        <div class="case-tag ct-teal">CASO REAL — ANÁLISIS EPIDEMIOLÓGICO</div>
+        <div class="case-title">Estudio de cohorte: Silicosis en mineros de Zacatecas — IMSS 2018-2023</div>
+        <div class="case-meta">Análisis de Riesgo Relativo y Fracción Atribuible | NOM-010-STPS-2014 / NIOSH</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <h4>Diseño del estudio</h4>
+      <p>Cohorte prospectiva de 5 años: 420 mineros de perforación (expuestos) vs. 380 trabajadores administrativos del mismo sector (no expuestos). Variable de desenlace: silicosis confirmada por radiografía de tórax (OIT/ILO clasificación B o C).</p>
+
+      <h4>Resultados — Tabla 2×2</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grupo</th><th>Con silicosis</th><th>Sin silicosis</th><th>Total</th><th>Tasa de incidencia</th></tr></thead>
+          <tbody>
+            <tr><td>Expuestos (mineros)</td><td>68</td><td>352</td><td>420</td><td>161.9 / 10,000</td></tr>
+            <tr><td>No expuestos (admin.)</td><td>4</td><td>376</td><td>380</td><td>10.5 / 10,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Cálculo paso a paso</h4>
+      <div class="formula"><div><span class="f-main">RR = Incidencia expuestos / Incidencia no expuestos = 161.9 / 10.5 = <strong style="color:var(--rose)">15.4</strong></span><span class="f-note">IC95%: [5.7 — 41.6] | p &lt; 0.001 — Asociación estadísticamente muy significativa</span></div></div>
+      <div class="formula"><div><span class="f-main">FRAP = (RR − 1) / RR × Prevalencia de exposición = 14.4/15.4 × 0.52 = <strong style="color:var(--amber)">48.6%</strong></span><span class="f-note">Si se elimina la exposición a sílice en esta industria, casi el 49% de los casos de silicosis podrían prevenirse.</span></div></div>
+
+      <div class="callout c-danger"><span class="callout-icon">⚠️</span><div><strong>Implicación legal en México:</strong> Con RR = 15.4, la silicosis en mineros califica como enfermedad de trabajo (LFT Art. 475, tabla del IMSS). El empleador está obligado a pagar la Prima del Seguro de RT al IMSS y a implementar controles según NOM-010-STPS-2014 (Valor Límite de Exposición a Sílice cristalina = 0.025 mg/m³ fracción respirable).</div></div>
+
+      <div class="case-lesson">
+        <strong>📌 Lección de maestría:</strong> El RR es el puente entre la epidemiología y la decisión normativa. Un RR > 3 en estudios bien controlados es típicamente suficiente para que agencias como el IARC clasifiquen un agente como "carcinógeno ocupacional probable" (Grupo 2A). La sílice cristalina fue clasificada por IARC como Grupo 1 (carcinógeno confirmado) en 1997.
+      </div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>🔬 Principales enfermedades laborales y sus agentes causales — Registro México/Internacional</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Enfermedad</th><th>Agente etiológico</th><th>Sector de riesgo</th><th>Clasificación IEA/IARC</th><th>NOM aplicable</th></tr></thead>
+          <tbody>
+            <tr><td>Silicosis</td><td>Sílice cristalina libre (SiO₂)</td><td>Minería, cerámica, construcción</td><td>IARC Grupo 1 (carcinógeno)</td><td>NOM-010-STPS-2014</td></tr>
+            <tr><td>Asbestosis</td><td>Fibras de asbesto (crocidolita, crisotilo)</td><td>Construcción (legacy), astilleros</td><td>IARC Grupo 1 | Prohibido en MX (2004)</td><td>NOM-010 / LGPGIR</td></tr>
+            <tr><td>Hipoacusia neurosensorial</td><td>Ruido industrial > 85 dB(A)</td><td>Manufactura, minería, construcción</td><td>OIT Convenio 148 / WHO</td><td>NOM-011-STPS-2001</td></tr>
+            <tr><td>Saturnismo (intoxicación por Pb)</td><td>Plomo inorgánico (polvo, humos)</td><td>Fundición, baterías, imprentas</td><td>ATSDR lista de toxinas prioritarias</td><td>NOM-010-STPS-2014</td></tr>
+            <tr><td>Síndrome del túnel carpiano</td><td>Movimientos repetitivos, vibración VMB</td><td>Ensamble, empaque, operadores</td><td>OIT / BLS tasa alta en manufactura</td><td>NOM-036-1-STPS-2018</td></tr>
+            <tr><td>Cáncer pulmonar (ocupacional)</td><td>Benceno, cromo VI, níquel, arsénico, sílice</td><td>Petroquímica, minería, galvanoplastia</td><td>IARC múltiples Grupos 1</td><td>NOM-010 / RCRA</td></tr>
+            <tr><td>Hepatitis B/C laboral</td><td>VHB, VHC (sangre y fluidos)</td><td>Salud, laboratorios, emergencias</td><td>OMS / CDC / NIOSH</td><td>NOM-087-SEMARNAT-2002</td></tr>
+            <tr><td>Burnout / Estrés laboral crónico</td><td>Factores psicosociales, jornadas extensas</td><td>Todos los sectores</td><td>ICD-11 Z73.0 (OMS 2022)</td><td>NOM-035-STPS-2018</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOXICOLOGÍA ───────────────────────────────────────────── -->
+<hr class="divider">
+<div id="toxicologia" class="section-anchor">
+  <div class="sec-label sl-teal">⚗️ Subtema 2.3</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Toxicología Industrial y Ocupacional</h3>
+  <p class="sec-sub">La toxicología industrial estudia los efectos adversos de los agentes químicos, físicos y biológicos presentes en el ambiente laboral sobre los sistemas biológicos, con énfasis en la relación dosis-respuesta y el establecimiento de valores límite de exposición.</p>
+
+  <div class="def-block">
+    <div class="def-label">Principio de Paracelso — Fundamento de la Toxicología</div>
+    <div class="def-text">"Omnia venenosa sunt, nec sine veneno quicquam existit, sola dosis facit venenum." <br><em>"Todo es veneno y nada existe sin veneno; solo la dosis hace que una cosa no sea veneno."</em></div>
+    <div class="def-source">Theophrastus Bombastus von Hohenheim (Paracelso), siglo XVI | Base de los Valores Límite de Exposición (TLV-ACGIH / VLE-NOM)</div>
+  </div>
+
+  <div class="grid4">
+    <div class="card card-teal">
+      <div class="card-icon">💨</div>
+      <h4>Inhalatoria</h4>
+      <p>Principal vía en HI. Partículas < 10 µm alcanzan alvéolos. Absorción directa a circulación sistémica.</p>
+    </div>
+    <div class="card card-amber">
+      <div class="card-icon">🖐</div>
+      <h4>Dérmica</h4>
+      <p>Solventes orgánicos, pesticidas, metales. Penetra la barrera cutánea; ignorada frecuentemente en monitoreo.</p>
+    </div>
+    <div class="card card-rose">
+      <div class="card-icon">👄</div>
+      <h4>Digestiva</h4>
+      <p>Ingestión accidental por malos hábitos de higiene (comer en áreas de trabajo, no lavarse manos).</p>
+    </div>
+    <div class="card card-blue">
+      <div class="card-icon">💉</div>
+      <h4>Parenteral</h4>
+      <p>Heridas punzantes, inoculación accidental. Principal ruta en riesgos biológicos (sector salud).</p>
+    </div>
+  </div>
+
+  <!-- TABLA VLE -->
+  <div class="full-card">
+    <h3>Tipos de Valores Límite de Exposición — ACGIH TLV / NOM-010-STPS-2014</h3>
+    <p>Los Valores Límite de Exposición (VLE) son las concentraciones de sustancias en el aire del ambiente laboral a las que se cree que los trabajadores pueden estar expuestos repetidamente, día tras día, sin efectos adversos para la salud.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipo de VLE</th><th>Definición</th><th>Período de referencia</th><th>Uso típico</th></tr></thead>
+        <tbody>
+          <tr><td>VLE-PPT (TWA)</td><td>Concentración media ponderada en el tiempo</td><td>8 h/día, 40 h/semana</td><td>Control de exposición crónica</td></tr>
+          <tr><td>VLE-CMP (STEL)</td><td>Concentración máxima de corta duración</td><td>15 min (máx. 4 veces/turno)</td><td>Picos de exposición aguda</td></tr>
+          <tr><td>VLE-C (Ceiling)</td><td>Concentración que NO debe superarse jamás</td><td>Instantáneo</td><td>Sustancias de alta toxicidad aguda</td></tr>
+          <tr><td>IDLH</td><td>Inmediatamente peligroso para la vida y la salud</td><td>30 minutos (NIOSH)</td><td>Selección de EPR en emergencias</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CASO TOXICOLOGÍA -->
+  <div class="case">
+    <div class="case-head teal">
+      <div>
+        <div class="case-tag ct-teal">EJERCICIO DE MAESTRÍA — MEZCLAS DE SOLVENTES</div>
+        <div class="case-title">Evaluación de exposición a mezcla de solventes orgánicos — Industria de recubrimientos</div>
+        <div class="case-meta">Aplicación del criterio de aditividad | NOM-010-STPS-2014 / ACGIH TLV 2024</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <h4>Situación</h4>
+      <p>Un trabajador en una línea de pintura automotriz está expuesto a la siguiente mezcla de solventes durante su jornada de 8 h. Los valores medidos en la zona de respiración son:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Solvente</th><th>Concentración medida (ppm)</th><th>VLE-PPT (TLV-TWA) ppm</th><th>Órgano blanco</th></tr></thead>
+          <tbody>
+            <tr><td>Tolueno</td><td>32</td><td>50</td><td>SNC, hígado, sistema reproductor</td></tr>
+            <tr><td>Xileno (mezcla)</td><td>58</td><td>100</td><td>SNC, irritación mucosas</td></tr>
+            <tr><td>Metil etil cetona (MEK)</td><td>145</td><td>200</td><td>SNC, potenciador de neurotoxicidad</td></tr>
+            <tr><td>n-Hexano</td><td>28</td><td>50</td><td>Neuropatía periférica (metabolito 2,5-hexanodiona)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Cálculo — Criterio de Aditividad (efectos similares sobre SNC)</h4>
+      <div class="formula"><div><span class="f-main">ΣEm = C₁/TLV₁ + C₂/TLV₂ + C₃/TLV₃ + C₄/TLV₄</span><span class="f-note">Si ΣEm ≤ 1.0 → No supera el VLE de la mezcla | Si ΣEm > 1.0 → SUPERA el VLE, acción correctiva obligatoria</span></div></div>
+      <div class="code-block">ΣEm = 32/50 + 58/100 + 145/200 + 28/50
+    = 0.64 + 0.58 + 0.725 + 0.56
+    = <span class="v">2.505</span>  ← <span class="k">SUPERA EL VLE DE LA MEZCLA (> 1.0)</span>
+
+<span class="c">/* Aunque individualmente NINGUNO supera su propio TLV,
+   la mezcla supera 2.5 veces el límite permisible.
+   ACCIÓN CORRECTIVA REQUERIDA (NOM-030-STPS-2009) */</span></div>
+      <div class="callout c-danger"><span class="callout-icon">🚨</span><div><strong>Alerta especial — n-Hexano + MEK:</strong> El MEK es un reconocido potenciador de la neurotoxicidad del n-hexano (no solo aditivo). Esta sinergia debe tratarse como efecto multiplicativo. El criterio de aditividad SUBESTIMA el riesgo real en este par. Referencia: NIOSH Current Intelligence Bulletin 55.</div></div>
+      <h4>Acciones correctivas requeridas (jerarquía de controles)</h4>
+      <ol>
+        <li><strong>Sustitución:</strong> Reemplazar n-hexano por n-heptano (menor neurotoxicidad sin efecto sobre MEK).</li>
+        <li><strong>Ingeniería:</strong> Incrementar caudal de extracción localizada en cabina de pintura (LEV).</li>
+        <li><strong>Administrativo:</strong> Reducir tiempo de exposición mediante rotación; prohibir uso de MEK en operaciones simultáneas con n-hexano.</li>
+        <li><strong>EPP:</strong> Respirador de cara completa con cartucho combinado OV/P100. (ÚLTIMO recurso, no único).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>📊 Curva Dosis-Respuesta — Conceptos avanzados de maestría</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <p><strong>La curva dosis-respuesta</strong> es la herramienta central de la toxicología para establecer VLEs. Describe la relación cuantitativa entre la dosis de un agente y la magnitud de su efecto biológico en una población.</p>
+      <p><strong>Parámetros clave:</strong></p>
+      <ul>
+        <li><strong>NOAEL (No Observed Adverse Effect Level):</strong> Dosis más alta sin efecto adverso observado. Base para establecer el VLE (VLE ≈ NOAEL / Factores de incertidumbre).</li>
+        <li><strong>LOAEL:</strong> Dosis más baja con efecto adverso observado. Cuando no existe NOAEL.</li>
+        <li><strong>LD50 / LC50:</strong> Dosis/Concentración letal para el 50% de la población de ensayo. Medida de toxicidad aguda.</li>
+        <li><strong>Umbral de efecto:</strong> Para la mayoría de los tóxicos sistémicos, existe un umbral por debajo del cual no se manifiesta efecto. NO aplica para carcinógenos genotóxicos (riesgo incremental en toda la curva).</li>
+        <li><strong>Hormesis:</strong> Fenómeno donde dosis bajas producen efecto estimulante y dosis altas producen inhibición. Implicaciones en regulación de metales traza.</li>
+      </ul>
+      <p><strong>Factores de incertidumbre para derivar VLEs:</strong></p>
+      <ul>
+        <li>UF₁ = 10 → Variabilidad humana intraespecie</li>
+        <li>UF₂ = 10 → Extrapolación de animales a humanos</li>
+        <li>UF₃ = 10 → Datos de estudios subcrónicos (no crónicos)</li>
+        <li>UF₄ = 3-10 → Uso de LOAEL en lugar de NOAEL</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     UNIDAD 3: FUNDAMENTOS LEGALES
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<div id="unidad3" class="section-anchor">
+  <div class="sec-label sl-amber">⚖️ Unidad 3</div>
+  <h2 class="sec-title">Fundamentos Legales<br><em style="font-style:italic;color:var(--amber)">La salud: un bien del trabajador y de la nación</em></h2>
+  <p class="sec-sub">El marco normativo en salud ocupacional en México y sus equivalentes internacionales constituye el andamiaje que traduce la evidencia científica en obligaciones jurídicas exigibles. Comprender este marco es esencial para el higienista ocupacional de nivel maestría.</p>
+</div>
+
+<!-- ─── LEGISLACIÓN MEXICANA ──────────────────────────────────── -->
+<div id="legislacion" class="section-anchor">
+  <div class="sec-label sl-amber">📜 Subtema 3.1</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Legislación de la Salud Ocupacional en México</h3>
+
+  <div class="highlight-box">
+    <h3>Pirámide normativa — Marco legal mexicano en SO</h3>
+    <p>La jerarquía normativa en México (Art. 133 CPEUM) ubica la Constitución en el vértice, seguida de los Tratados Internacionales (OIT), la legislación federal (LFT, LSS, LGSS) y las Normas Oficiales Mexicanas (NOM-STPS) como instrumentos técnicos de cumplimiento obligatorio.</p>
+  </div>
+
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>🏛 Nivel 1: Constitución Política de los Estados Unidos Mexicanos (CPEUM)</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <p><strong>Art. 123, Apartado A, fracción XV:</strong> "El patrono estará obligado a observar, de acuerdo con la naturaleza de su negocio, los preceptos legales sobre higiene y seguridad en las instalaciones de su establecimiento, y a adoptar las medidas adecuadas para prevenir accidentes en el uso de las máquinas, instrumentos y materiales de trabajo, así como a organizar de tal manera éste, que resulte la mayor garantía para la salud y la vida de los trabajadores."</p>
+      <p><strong>Art. 4°:</strong> Reconoce el derecho a la protección de la salud como garantía individual.</p>
+      <p><strong>Art. 4° párrafo 4 (2022):</strong> Derecho de toda persona a un medio ambiente sano para su desarrollo y bienestar — aplicable al ambiente de trabajo.</p>
+    </div>
+  </div>
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>📋 Nivel 2: Ley Federal del Trabajo (LFT) — Riesgos de trabajo</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <p><strong>Art. 473 LFT:</strong> Define riesgos de trabajo como "los accidentes y enfermedades a que están expuestos los trabajadores en ejercicio o con motivo del trabajo."</p>
+      <p><strong>Art. 475:</strong> Define enfermedad de trabajo como "todo estado patológico derivado de la acción continuada de una causa que tenga su origen o motivo en el trabajo o en el medio en que el trabajador se vea obligado a prestar sus servicios."</p>
+      <p><strong>Art. 487:</strong> Lista de prestaciones por riesgo de trabajo: asistencia médica, quirúrgica y farmacéutica; rehabilitación; hospitalización; prótesis; indemnizaciones.</p>
+      <p><strong>Art. 504:</strong> Obligaciones del patrón: Mantener el establecimiento en condiciones de seguridad e higiene; proporcionar gratuitamente EPP; fijar y difundir el reglamento de seguridad.</p>
+      <p><strong>Tabla de enfermedades de trabajo (LFT):</strong> Lista de 161 enfermedades laborales reconocidas, actualizada en 2012. Base para el reconocimiento ante el IMSS.</p>
+    </div>
+  </div>
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>🏥 Nivel 3: Ley del Seguro Social (LSS) y el IMSS — Seguro de Riesgos de Trabajo</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <p><strong>Seguro de Riesgos de Trabajo (SRT):</strong> Rama obligatoria del seguro social que cubre accidentes y enfermedades de trabajo. El patrón paga la prima íntegramente.</p>
+      <p><strong>Prima de seguro RT:</strong> Se calcula según la siniestralidad real de la empresa. Rango: 0.5% a 15% del SBC (Salario Base de Cotización). Sistema de "Experience Rating" del IMSS.</p>
+      <p><strong>Fórmula de la prima (Art. 72 LSS):</strong></p>
+      <div class="formula"><span class="f-main">Prima = [(S/365) × D + V] × (F/N) + M</span><span class="f-note">S=días subsidiados | D=índice de duración | V=valor de incapacidades permanentes | F=factor de prima | N=trabajadores | M=prima mínima</span></div>
+      <p><strong>IMSS SITI:</strong> Sistema de Información de Riesgos de Trabajo e Incidencia — base de datos epidemiológica del SRT. Consulta obligatoria para el higienista en México.</p>
+    </div>
+  </div>
+  <div class="acc">
+    <button class="acc-head" onclick="toggleAcc(this)"><span>📐 Nivel 4: Normas Oficiales Mexicanas (NOM-STPS) — El instrumento técnico-legal</span><span class="acc-arrow">▼</span></button>
+    <div class="acc-body">
+      <p>Las NOMs son reglamentaciones técnicas de observancia obligatoria expedidas por la STPS (o conjuntamente con otras Secretarías). Su incumplimiento genera multas de 50 a 5000 días de salario mínimo (LFPA / LFT Art. 994).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>NOM</th><th>Tema</th><th>Equivalente internacional</th><th>Última actualización</th></tr></thead>
+          <tbody>
+            <tr><td>NOM-010-STPS-2014</td><td>Agentes químicos contaminantes (VLE)</td><td>ACGIH TLV / OSHA PEL</td><td>2014 (en revisión)</td></tr>
+            <tr><td>NOM-011-STPS-2001</td><td>Ruido (90 dB[A] / 8h)</td><td>ISO 9612 / OSHA 1910.95</td><td>2001 (¡desactualizada!)</td></tr>
+            <tr><td>NOM-024-STPS-2001</td><td>Vibraciones (VMB y VCC)</td><td>ISO 5349 / ISO 2631</td><td>2001</td></tr>
+            <tr><td>NOM-025-STPS-2008</td><td>Iluminación en centros de trabajo</td><td>ISO 8995 / IESNA</td><td>2008</td></tr>
+            <tr><td>NOM-030-STPS-2009</td><td>Servicios preventivos de SST</td><td>OSHA 29 CFR 1910.20 / ISO 45001</td><td>2009</td></tr>
+            <tr><td>NOM-035-STPS-2018</td><td>Factores de riesgo psicosocial</td><td>OIT Convenio 155 / WHO Mental Health</td><td>2018</td></tr>
+            <tr><td>NOM-036-1-STPS-2018</td><td>Ergonomía — Factores de riesgo</td><td>ISO 11228 / NIOSH RWL</td><td>2018</td></tr>
+            <tr><td>NOM-017-STPS-2008</td><td>EPP — Selección y uso</td><td>ANSI Z87.1 / EN 166 / ISO 11612</td><td>2008</td></tr>
+            <tr><td>NOM-002-STPS-2010</td><td>Prevención de incendios</td><td>NFPA 10 / NFPA 72</td><td>2010</td></tr>
+            <tr><td>NOM-019-STPS-2011</td><td>Comisiones de SST</td><td>OSHA Joint Labor-Management Committee</td><td>2011</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout c-info"><span class="callout-icon">💡</span><div><strong>Para el higienista de maestría:</strong> La NOM-010-STPS-2014 establece solo ~700 sustancias con VLE, frente a las ~700 de los TLV-ACGIH 2024. Cuando una sustancia no está en la NOM-010, se aplica subsidiariamente la lista ACGIH o se recurre a la NIOSH REL. Esto es un vacío legal relevante en la práctica profesional mexicana.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── COSTO ECONÓMICO ──────────────────────────────────────── -->
+<hr class="divider">
+<div id="costo-economico" class="section-anchor">
+  <div class="sec-label sl-amber">💰 Subtema 3.2</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Costo Económico e Impacto Social de los Riesgos de Trabajo</h3>
+
+  <div class="stats-row">
+    <div class="stat-c"><div class="stat-num" style="color:var(--rose)">$2.8T</div><div class="stat-label">USD perdidos por RT anuales — OIT</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--amber)">4.7%</div><div class="stat-label">PIB México perdido por AT/ET — OPS</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--teal)">$71K</div><div class="stat-label">MXN costo medio directo por AT — IMSS 2022</div></div>
+    <div class="stat-c"><div class="stat-num" style="color:var(--blue)">5:1</div><div class="stat-label">Ratio costo indirecto vs. directo promedio</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-amber">
+      <div class="card-icon">📉</div>
+      <h4>Costos Directos (Asegurados)</h4>
+      <ul>
+        <li>Prestaciones médicas IMSS: consulta, hospitalización, cirugía, rehabilitación</li>
+        <li>Subsidios por incapacidad temporal (IT): 100% del SBC</li>
+        <li>Indemnizaciones por incapacidad permanente (IP): % del 1095 días de SBC</li>
+        <li>Pensiones por IT/IP/muerte: Renta mensual vitalicia (IMSS)</li>
+        <li>Gastos jurídicos y sanciones STPS</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <div class="card-icon">🔍</div>
+      <h4>Costos Indirectos (No asegurados — Modelo Heinrich)</h4>
+      <ul>
+        <li>Tiempo perdido de compañeros que atienden el accidente</li>
+        <li>Daños a equipos, materiales e instalaciones</li>
+        <li>Reducción de productividad durante y después del evento</li>
+        <li>Costo de contratación y capacitación del reemplazo</li>
+        <li>Daño reputacional, pérdida de clientes y contratos</li>
+        <li>Investigación del siniestro y modificaciones técnicas</li>
+        <li>Impacto psicológico en el equipo de trabajo (absentismo posterior)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head amber">
+      <div>
+        <div class="case-tag ct-amber">EJERCICIO PASO A PASO — ANÁLISIS ECONÓMICO</div>
+        <div class="case-title">Costo-beneficio de un Programa de Conservación Auditiva</div>
+        <div class="case-meta">Metodología Heinrich modificada + Costo de enfermedad | Planta de manufactura, 250 trabajadores</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <h4>Contexto</h4>
+      <p>Planta de manufactura de autopartes en Querétaro. 250 trabajadores expuestos a ruido > 85 dB(A). Tasa de incidencia histórica de hipoacusia: 8 casos/año. Prima RT actual: 3.2% SBC.</p>
+
+      <h4>Paso 1: Cuantificar el costo actual (sin programa)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Cálculo</th><th>Importe anual (MXN)</th></tr></thead>
+          <tbody>
+            <tr><td>Subsidios IT (promedio 45 días/caso)</td><td>8 casos × 45d × $580 SBC</td><td>$208,800</td></tr>
+            <tr><td>Incapacidades permanentes (30% IP media)</td><td>3 casos/año × $180,000</td><td>$540,000</td></tr>
+            <tr><td>Prima RT incremental (+0.4% por siniestralidad)</td><td>250 × $58,000 SBC anual × 0.004</td><td>$580,000</td></tr>
+            <tr><td>Costos indirectos (ratio 4:1 sobre directos)</td><td>$748,800 × 4</td><td>$2,995,200</td></tr>
+            <tr><td><strong>TOTAL COSTO ANUAL SIN PROGRAMA</strong></td><td></td><td><strong>$4,323,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Paso 2: Inversión en el Programa de Conservación Auditiva (PCA)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Componente del PCA</th><th>Costo anual (MXN)</th></tr></thead>
+          <tbody>
+            <tr><td>Controles de ingeniería (paneles acústicos, mantenimiento)</td><td>$280,000</td></tr>
+            <tr><td>Audiometrías anuales (250 trabajadores)</td><td>$75,000</td></tr>
+            <tr><td>EPP auditivo (tapones + orejeras + capacitación)</td><td>$45,000</td></tr>
+            <tr><td>Consultoría y verificación NOM-011</td><td>$60,000</td></tr>
+            <tr><td><strong>TOTAL INVERSIÓN PCA</strong></td><td><strong>$460,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Paso 3: ROI del programa (reducción esperada 70% de casos)</h4>
+      <div class="formula"><div><span class="f-main">ROI = [(Beneficio − Inversión) / Inversión] × 100 = [($3,026,100 − $460,000) / $460,000] × 100 = <strong style="color:var(--teal)">+557%</strong></span><span class="f-note">Por cada $1 invertido en el PCA, se recuperan $5.57 en costos evitados. Período de recuperación: &lt; 3 meses.</span></div></div>
+
+      <div class="case-lesson">
+        <strong>📌 Conclusión estratégica:</strong> La rentabilidad de la prevención es uno de los argumentos más poderosos ante la dirección general. El ratio costo-beneficio de 5:1 a 10:1 para programas de SST ha sido validado por la OIT (Safety and Health Investment Project, 2017) y por estudios de la STPS en México. Presentar el argumento económico junto con el legal es la estrategia del higienista de maestría.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ESTÁNDARES INTERNACIONALES ──────────────────────────── -->
+<hr class="divider">
+<div id="estandares" class="section-anchor">
+  <div class="sec-label sl-amber">🌐 Subtema 3.3</div>
+  <h3 class="sec-title" style="font-size:1.5rem">Estándares Internacionales: OSHA, OIT y WHO</h3>
+  <p class="sec-sub">El higienista ocupacional de maestría debe conocer los referentes internacionales no solo como fuentes de inspiración normativa, sino como herramientas de benchmarking y como instrumentos jurídicos cuando la normatividad nacional presenta vacíos o es menos protectora.</p>
+
+  <div class="grid3">
+    <div class="card card-rose">
+      <div class="card-icon">🏭</div>
+      <h4>OSHA — EUA</h4>
+      <p>Occupational Safety and Health Administration. Creada en 1970. Sus estándares (29 CFR) son vinculantes solo en EUA pero ampliamente adoptados como referente global.</p>
+      <ul>
+        <li>29 CFR 1910: Industria general</li>
+        <li>29 CFR 1926: Construcción</li>
+        <li>PELs (permissible exposure limits)</li>
+        <li>HazCom / GHS (SDS en México: HDS)</li>
+        <li>OSHA 300 Log: Registro de lesiones</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <div class="card-icon">🌍</div>
+      <h4>OIT — Organización Internacional del Trabajo</h4>
+      <p>Agencia tripartita (gobiernos, empleadores, trabajadores) de la ONU. Sus Convenios, una vez ratificados, son de observancia obligatoria en México (ej. Art. 133 CPEUM).</p>
+      <ul>
+        <li>Convenio 155 (1981): Seguridad y salud (ratificado MX)</li>
+        <li>Convenio 161 (1985): Servicios de salud en el trabajo</li>
+        <li>Convenio 148: Control de contaminación del aire</li>
+        <li>Recomendación 164: Seguridad y salud en el trabajo</li>
+        <li>ILO-OSH 2001: Sistema de gestión SST</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <div class="card-icon">🏥</div>
+      <h4>WHO/OMS — Organización Mundial de la Salud</h4>
+      <p>Establece guías de calidad del aire interior/exterior y directrices de salud ocupacional. No son vinculantes pero son referencia técnica universal.</p>
+      <ul>
+        <li>WHO Air Quality Guidelines 2021</li>
+        <li>Global Plan of Action on Workers' Health 2008-2017</li>
+        <li>WHO-IARC Monographías de carcinógenos</li>
+        <li>ICD-11: Codificación de enfermedades (base del registro en MX)</li>
+        <li>Psychological distress in healthcare workers: Guidance 2022</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TABLA COMPARATIVA -->
+  <div class="full-card">
+    <h3>Comparativa normativa Mexico vs. estándares internacionales en temas clave</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tema de SST</th><th>México (NOM-STPS)</th><th>OSHA (EUA)</th><th>OIT (Convenios)</th><th>WHO/NIOSH</th></tr></thead>
+        <tbody>
+          <tr><td>Ruido — VLE 8h</td><td><span class="badge b-amber">90 dB(A)</span></td><td><span class="badge b-rose">90 dB(A) — PEL</span><br><small>85 dB(A) AL (action level)</small></td><td>C-148: 85 dB(A)</td><td>NIOSH REL: <span class="badge b-teal">85 dB(A)</span></td></tr>
+          <tr><td>Sílice cristalina (fracción respirable)</td><td><span class="badge b-amber">0.025 mg/m³</span></td><td><span class="badge b-teal">0.05 mg/m³ PEL</span></td><td>C-162</td><td>NIOSH REL: <span class="badge b-teal">0.05 mg/m³</span></td></tr>
+          <tr><td>Benceno</td><td><span class="badge b-amber">1 ppm</span></td><td><span class="badge b-teal">1 ppm PEL</span></td><td>IARC Grupo 1</td><td>NIOSH: <span class="badge b-rose">0.1 ppm REL</span></td></tr>
+          <tr><td>Gestión de SST (Sistema)</td><td>NOM-030-STPS + ISO 45001</td><td>OSHA 29 CFR 1910 / VPP</td><td>ILO-OSH 2001</td><td>WHO framework</td></tr>
+          <tr><td>Riesgo psicosocial</td><td><span class="badge b-teal">NOM-035-STPS-2018</span></td><td>No hay estándar federal</td><td>C-155 + Recom. 164</td><td>WHO Mental Health at Work 2022</td></tr>
+          <tr><td>Registro de enfermedades</td><td>IMSS + STPS (sin BLS comparable)</td><td>OSHA 300 Log obligatorio</td><td>C-155 Art. 11(c)</td><td>ICD-11 (base global)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head amber">
+      <div>
+        <div class="case-tag ct-amber">ANÁLISIS COMPARATIVO DE MAESTRÍA</div>
+        <div class="case-title">El estándar de ruido en México vs. NIOSH: ¿por qué importa la diferencia?</div>
+        <div class="case-meta">VLE 90 vs. 85 dB(A) | Implicaciones para la salud y la política pública</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <h4>El problema científico</h4>
+      <p>La NOM-011-STPS-2001 establece el VLE de ruido en 90 dB(A) para jornada de 8 horas, el mismo que OSHA. Sin embargo, NIOSH, basándose en evidencia epidemiológica actualizada, recomienda 85 dB(A) como Recommended Exposure Limit (REL) desde 1998. La diferencia de 5 dB duplica la dosis de energía sonora (escala logarítmica).</p>
+
+      <h4>¿Qué dice la evidencia?</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parámetro</th><th>Exposición a 85 dB(A) durante 40 años</th><th>Exposición a 90 dB(A) durante 40 años</th></tr></thead>
+          <tbody>
+            <tr><td>Riesgo de hipoacusia significativa</td><td>8% de la población trabajadora</td><td>25% de la población trabajadora</td></tr>
+            <tr><td>Pérdida auditiva media a 4 kHz</td><td>~15 dB HL</td><td>~30 dB HL</td></tr>
+            <tr><td>Calificación NIOSH</td><td>Nivel de acción — iniciar PCA</td><td>Por encima del REL — controles obligatorios</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Implicación práctica para el higienista en México</h4>
+      <ul>
+        <li>A 85 dB(A): Implementar Programa de Conservación Auditiva (aunque no lo exige explícitamente la NOM-011, sí lo exige la NOM-030)</li>
+        <li>A 86-90 dB(A): En México no hay violación legal, pero NIOSH considera zona de riesgo</li>
+        <li>Posición del higienista de maestría: Usar el REL de NIOSH como referente técnico y proponer al cliente o empleador la adopción del criterio más protector, aun superando el mínimo legal mexicano</li>
+      </ul>
+
+      <div class="callout c-success"><span class="callout-icon">💡</span><div><strong>Principio de precaución:</strong> En salud ocupacional, cuando existe incertidumbre científica sobre el nivel seguro de exposición, el principio ético y técnico es aplicar el estándar más protector. Esto es particularmente relevante cuando se trata de efectos irreversibles (hipoacusia, cáncer, neuropatías).</div></div>
+
+      <div class="case-lesson">
+        <strong>📌 Posición de maestría:</strong> El higienista no debe ser solo un cumplidor de normas mínimas (compliance); debe ser un arquitecto de ambientes saludables. Usar los estándares internacionales como piso, no como techo, es la marca distintiva del profesional de posgrado.
+      </div>
+    </div>
+  </div>
+
+  <!-- ISO 45001 -->
+  <div class="full-card">
+    <h3>ISO 45001:2018 — El sistema de gestión global de SST</h3>
+    <p>La norma internacional ISO 45001:2018 "Sistemas de gestión de la seguridad y salud en el trabajo" es el estándar más adoptado globalmente para SST. Sustituye a OHSAS 18001 y es compatible con ISO 9001 (calidad) e ISO 14001 (ambiental). En México, su adopción es voluntaria pero ampliamente requerida por clientes globales (automotriz, aeroespacial, alimentos).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cláusula ISO 45001</th><th>Equivalente normativo México</th><th>Contenido clave</th></tr></thead>
+        <tbody>
+          <tr><td>4. Contexto de la organización</td><td>NOM-030 §5.1</td><td>Identificar partes interesadas y alcance del sistema</td></tr>
+          <tr><td>5. Liderazgo y participación</td><td>NOM-019-STPS (CSST)</td><td>Compromiso de alta dirección; consulta y participación de trabajadores</td></tr>
+          <tr><td>6. Planificación (IPERC)</td><td>NOM-030 §5.3 / NOM-017</td><td>Identificación de peligros, evaluación y control de riesgos</td></tr>
+          <tr><td>7. Apoyo (recursos, competencia)</td><td>NOM-017 / LFT Art. 153</td><td>Capacitación, comunicación, información documentada</td></tr>
+          <tr><td>8. Operación (controles)</td><td>Conjunto de NOMs técnicas</td><td>Jerarquía de controles: eliminación → sustitución → ing. → admin. → EPP</td></tr>
+          <tr><td>9. Evaluación del desempeño</td><td>NOM-030 §5.5</td><td>Monitoreo, medición, auditoría interna, revisión por la dirección</td></tr>
+          <tr><td>10. Mejora continua</td><td>NOM-030 §5.6 / Ciclo PHVA</td><td>No conformidades, acciones correctivas, mejora continua</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     EVALUACIÓN FINAL
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<div id="evaluacion" class="section-anchor">
+  <div class="sec-label sl-rose">✏️ Evaluación Final</div>
+  <h2 class="sec-title">Evaluación Diagnóstica<br>Unidades 2 y 3</h2>
+  <p class="sec-sub">12 reactivos de opción múltiple con retroalimentación inmediata y argumentada. Cubre estadística, epidemiología, toxicología, legislación mexicana, costo económico y estándares internacionales. Nivel maestría.</p>
+
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <h2>📋 Examen — Fundamentos Científicos y Legales de la HO</h2>
+      <span class="quiz-prog" id="qprog">Reactivo 1 de 12</span>
+    </div>
+    <div class="quiz-body" id="qbody">
+      <div class="quiz-q" id="qq"></div>
+      <div class="quiz-context" id="qctx" style="display:none"></div>
+      <div class="quiz-opts" id="qopts"></div>
+      <div class="quiz-feedback" id="qfb"></div>
+      <div class="quiz-nav">
+        <button class="qbtn qbtn-p" id="qbtn-check" onclick="checkQ()">Verificar respuesta</button>
+        <button class="qbtn qbtn-s" id="qbtn-next" onclick="nextQ()" disabled>Siguiente →</button>
+      </div>
+    </div>
+    <div class="quiz-score" id="qscore">
+      <div class="score-ring" id="score-ring"><span class="score-val" id="score-pct"></span></div>
+      <div class="score-title" id="score-title"></div>
+      <div class="score-msg" id="score-msg"></div>
+      <button class="qbtn qbtn-p" onclick="restartQ()">🔄 Reintentar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding:3rem 0 2rem;border-top:1px solid var(--border);margin-top:4rem">
+  <p style="font-family:var(--display);font-size:1rem;color:var(--text);margin-bottom:0.3rem">MGV Consultoría e Ingeniería</p>
+  <p style="font-size:0.75rem;color:var(--text3);font-family:var(--mono)">Maestría en Higiene Ocupacional · Material elaborado por M.I. Marcos G. Victorino</p>
+  <p style="font-size:0.7rem;color:var(--text3);margin-top:0.3rem;font-family:var(--mono)">Basado en: LFT · NOM-STPS · LSS · CPEUM · ACGIH TLV 2024 · OIT Convenios · ISO 45001:2018 · NIOSH · WHO</p>
+</div>
+</main>
+
+<script>
+/* ═══ NAV SCROLL ═════════════════════════════════════════════════ */
+function scrollTo(id) {
+  const el = document.querySelector(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══ ACCORDION ══════════════════════════════════════════════════ */
+function toggleAcc(btn) {
+  btn.closest('.acc').classList.toggle('open');
+}
+
+/* ═══ STATS CALC ═════════════════════════════════════════════════ */
+function calcStats() {
+  const acc = parseFloat(document.getElementById('c-acc').value)||0;
+  const trab = parseFloat(document.getElementById('c-trab').value)||1;
+  const horas = parseFloat(document.getElementById('c-horas').value)||1;
+  const hh = trab * horas;
+  const ti = (acc / hh * 1e6).toFixed(1);
+  const tf = ti;
+  document.getElementById('r-ti').textContent = ti;
+  document.getElementById('r-tf').textContent = tf;
+  document.getElementById('r-hh').textContent = hh.toLocaleString();
+  let interp = `Con ${acc} evento(s) en ${hh.toLocaleString()} horas-hombre, la tasa es de ${ti} eventos por millón de HH. `;
+  interp += ti < 200 ? 'Bajo riesgo sectorial (referencia IMSS industria manufacturera: ~250/M HH).' :
+            ti < 500 ? 'Riesgo moderado. Revisar programa preventivo NOM-030.' :
+            'Alto riesgo. Acción correctiva urgente requerida (NOM-030-STPS-2009).';
+  document.getElementById('stats-interp').textContent = interp;
+  document.getElementById('stats-result').classList.add('show');
+}
+
+/* ═══ QUIZ DATA ══════════════════════════════════════════════════ */
+const quizData = [
+  {
+    q:"Un estudio de cohorte en una planta de fundición encuentra que la tasa de incidencia de pleuritis por asbesto es 45.2/10,000 en trabajadores expuestos y 1.8/10,000 en no expuestos. ¿Cuál es el Riesgo Relativo (RR) y cómo debe interpretarse?",
+    ctx:"Datos adicionales: n=850 expuestos, n=720 no expuestos, seguimiento 10 años, IC95% del RR: [14.2 — 41.8]",
+    opts:["RR=25.1; el riesgo es 25 veces mayor en expuestos. El asbesto es causalmente asociado con pleuritis (RR>>1, IC no incluye nulo).","RR=43.4; el asbesto aumenta el riesgo en 4,340%. Exposición es factor de riesgo.","RR=0.04; los no expuestos tienen menor riesgo. La asociación es inversa.","RR=25.1 pero como el IC es amplio, la asociación no es estadísticamente significativa."],
+    correct:0,
+    fb:"✓ Correcto. RR = 45.2/1.8 = 25.1. El riesgo en expuestos es 25 veces mayor que en no expuestos. El IC95% [14.2-41.8] no incluye el valor nulo (1.0), por lo que la asociación es estadísticamente significativa (p<0.001). La opción D es incorrecta: un IC amplio indica menor precisión, pero si no incluye el 1.0, la asociación SÍ es significativa. El asbesto es IARC Grupo 1: carcinógeno confirmado."
+  },
+  {
+    q:"En México, un trabajador de laboratorio farmacéutico desarrolla hepatitis B crónica. La empresa argumenta que la enfermedad es de origen común y no laboral. ¿Qué instrumento legal permite al trabajador reclamar su reconocimiento como enfermedad de trabajo ante el IMSS?",
+    opts:["La NOM-030-STPS-2009 (Servicios preventivos)","La Tabla de Enfermedades de Trabajo de la Ley Federal del Trabajo (LFT, Apéndice) en conjunto con el Art. 475 LFT","El Reglamento Federal de Seguridad y Salud en el Trabajo (RFSST 2014)","La NOM-087-SEMARNAT-2002 (Residuos biológico-infecciosos)"],
+    correct:1,
+    fb:"✓ Correcto. El Art. 475 LFT define enfermedad de trabajo y la Tabla de Enfermedades de la LFT incluye la Hepatitis B en trabajadores del sector salud como enfermedad de trabajo reconocida. El IMSS utiliza esta tabla como base para el reconocimiento. El Art. 476 LFT establece la presunción legal de origen laboral cuando la enfermedad aparece en la tabla para el tipo de trabajo realizado. La carga de la prueba se invierte al patrón."
+  },
+  {
+    q:"Un higienista mide las siguientes concentraciones en zona de respiración de un trabajador: Tolueno 40 ppm (TLV-TWA: 50 ppm), Xileno 70 ppm (TLV-TWA: 100 ppm), MEK 150 ppm (TLV-TWA: 200 ppm). Todos actúan sobre el SNC. Aplicando el criterio de aditividad de la NOM-010-STPS-2014, ¿se supera el VLE de la mezcla?",
+    ctx:"Criterio de aditividad: ΣEm = Σ(Ci/TLVi). Si ΣEm > 1.0 → supera el VLE de la mezcla.",
+    opts:["No se supera. Cada solvente está individualmente bajo su TLV respectivo, por lo que la mezcla es aceptable.","Sí se supera. ΣEm = 40/50 + 70/100 + 150/200 = 0.80 + 0.70 + 0.75 = 2.25 > 1.0","No se supera. ΣEm = 0.80 + 0.70 + 0.75 = 2.25, pero como todos son menores al 100%, es aceptable.","Sí se supera, pero solo marginalmente (ΣEm = 1.1), lo cual no requiere acción correctiva inmediata."],
+    correct:1,
+    fb:"✓ Correcto. ΣEm = 0.80 + 0.70 + 0.75 = 2.25 >> 1.0. La mezcla supera 2.25 veces el VLE permisible aunque individualmente cada componente esté bajo su VLE. La opción A es el error más común en la práctica: evaluar solo individualmente cuando hay mezclas con efectos similares. La NOM-010-STPS-2014 §9 y los TLV-ACGIH Appendix C establecen explícitamente el criterio de aditividad para mezclas con efectos aditivos."
+  },
+  {
+    q:"La prima del Seguro de Riesgos de Trabajo del IMSS de una empresa aumentó de 1.8% a 3.4% del SBC en la declaración anual. ¿Cuál es la causa más probable y la consecuencia directa para el higienista ocupacional responsable?",
+    opts:["La STPS realizó una inspección. El higienista debe preparar el programa de respuesta a inspecciones.","La siniestralidad de la empresa aumentó (más AT/ET) en el período de cálculo. El higienista debe revisar y reforzar los programas preventivos prioritarios según la siniestralidad real.","El salario mínimo subió y esto aumentó automáticamente la prima. No hay implicación para el higienista.","Un cambio en la fórmula actuarial del IMSS elevó todas las primas del sector. No requiere acción específica."],
+    correct:1,
+    fb:"✓ Correcto. El sistema de Experience Rating del IMSS (Art. 72 LSS) calcula la prima anual basándose en la siniestralidad real de la empresa del período anterior (AT, ET, incapacidades). Un aumento de 1.8% a 3.4% indica deterioro significativo del indicador de siniestralidad. El higienista debe analizar los casos reportados, identificar causas raíz y reforzar los controles en los procesos más siniestrados. Además, debe comunicar el impacto económico ($580K/año adicionales en una empresa de 250 trabajadores con SBC de $58K) a la dirección general."
+  },
+  {
+    q:"En un estudio casos-controles sobre cáncer de vejiga en trabajadores de la industria de tintes (exposición a aminas aromáticas), el OR calculado es 3.8 (IC95%: 2.1 — 6.9). ¿Cuál es la interpretación estadística y epidemiológica correcta?",
+    opts:["Los trabajadores expuestos tienen 3.8 veces mayor probabilidad de desarrollar cáncer de vejiga que los no expuestos. La asociación es estadísticamente significativa (IC no incluye 1.0) y apunta a relación causal.","El OR de 3.8 es muy alto y debe descartarse error de medición. No se puede concluir nada.","Los no expuestos tienen 3.8 veces mayor riesgo. El OR>1 indica factor protector en expuestos.","El IC95% es demasiado amplio (rango 4.8) para que la asociación sea válida."],
+    correct:0,
+    fb:"✓ Correcto. OR = 3.8 significa que los trabajadores expuestos tienen 3.8 veces mayor odds de tener cáncer de vejiga comparados con no expuestos. Como el IC95% [2.1 — 6.9] no incluye el valor nulo (1.0), la asociación es estadísticamente significativa (p<0.001). Las aminas aromáticas (bencidina, 4-aminobifenilo) son IARC Grupo 1 (carcinógenos confirmados en vejiga). En México, los trabajadores expuestos califican para vigilancia epidemiológica específica y el patrón tiene obligación de monitoreo biológico (NOM-010-STPS-2014)."
+  },
+  {
+    q:"Un trabajador en una fundición de aluminio tiene una concentración de flúor en orina de 5.8 mg/L al final del turno (VLE biológico NOM-010: 3.0 mg/L en orina al final de turno). ¿Qué acción es CORRECTA como primera medida según la jerarquía de controles?",
+    opts:["Proporcionar inmediatamente respirador de cara completa con cartucho para ácido fluorhídrico como solución definitiva.","Investigar y mejorar los controles de ingeniería (ventilación localizada en punto de emisión, encerramiento del proceso) antes de depender del EPP como medida permanente.","Retirar definitivamente al trabajador del puesto sin investigar la causa ambiental.","Aumentar la frecuencia de monitoreo biológico a mensual sin modificar el proceso."],
+    correct:1,
+    fb:"✓ Correcto. El principio fundamental de la jerarquía de controles (ISO 45001 / NOM-030) establece: primero controlar en la fuente (eliminación/sustitución/ingeniería), luego en el medio (ventilación general), luego en el receptor (administrativos/EPP). El VLE biológico superado indica exposición excesiva real. La respuesta correcta es actuar sobre el proceso (controles de ingeniería) como medida primaria. El EPP puede ser temporal mientras se mejora la ingeniería, pero nunca es la solución permanente cuando se superan los VLE biológicos."
+  },
+  {
+    q:"¿Cuál es la diferencia fundamental entre el NOAEL y el LOAEL en toxicología ocupacional, y cómo se relacionan con el establecimiento de los VLE de la NOM-010-STPS-2014?",
+    opts:["NOAEL es la dosis letal al 0% de la población; LOAEL es la dosis letal al 100%. Los VLE se derivan del LD50.","NOAEL es la dosis más alta sin efecto adverso observado; LOAEL es la dosis más baja con efecto adverso observado. Los VLE se derivan del NOAEL dividido entre factores de incertidumbre (10-100).","Ambos son equivalentes en la práctica regulatoria mexicana. La NOM-010 usa el TLV-ACGIH directamente sin ajuste.","NOAEL aplica solo a carcinógenos; LOAEL aplica a tóxicos sistémicos. La NOM-010 solo usa LOAEL."],
+    correct:1,
+    fb:"✓ Correcto. NOAEL (No Observed Adverse Effect Level) es la dosis más alta a la cual NO se observa efecto adverso en estudios experimentales. LOAEL (Lowest Observed Adverse Effect Level) es la dosis más baja a la que SÍ se observa efecto. Los VLE se derivan típicamente del NOAEL dividido entre factores de incertidumbre (UF): UF₁=10 para variabilidad humana, UF₂=10 para extrapolación animal→humano, etc. Total puede ser UF=10-1000 según calidad de la evidencia. Cuando no existe NOAEL, se usa LOAEL con un UF adicional de 3-10."
+  },
+  {
+    q:"El Convenio 155 de la OIT (ratificado por México) establece en su Art. 19 que los trabajadores tienen derecho a: ¿Cuál de las siguientes opciones describe correctamente este derecho?",
+    opts:["Recibir salario íntegro durante licencias médicas por enfermedades comunes, no solo laborales.","Alejarse de una situación de trabajo cuando tengan motivos razonables para creer que entraña un peligro inminente y grave para su vida o su salud, sin sufrir represalias.","Acceder a los registros de accidentes de toda la empresa, incluyendo datos de sus compañeros.","Negarse a realizar monitoreo ambiental o médico dentro del establecimiento."],
+    correct:1,
+    fb:"✓ Correcto. El Art. 19(f) del Convenio 155 de la OIT (Seguridad y Salud de los Trabajadores, 1981, ratificado por México) establece el derecho del trabajador a alejarse de una situación de trabajo que entraña peligro inminente y grave sin sufrir represalia. Este derecho también está reconocido en el Reglamento Federal de Seguridad y Salud en el Trabajo (2014, Art. 9) y en OSHA 29 CFR 1977.18. Es un derecho fundamental que los higienistas deben conocer para asesorar tanto a empleadores como a trabajadores."
+  },
+  {
+    q:"En una empresa con 300 trabajadores y SBC promedio de $75,000/año, la prima RT es del 2.5%. Un higienista propone un programa de prevención con inversión de $800,000 anuales que promete reducir la siniestralidad en 60%. ¿Cuál es el análisis económico correcto?",
+    ctx:"Prima actual: 2.5% × $75,000 × 300 = $5,625,000/año. Costos indirectos estimados: 4× los directos asegurados.",
+    opts:["El programa es costoso ($800K/año) y no garantiza resultado. No se justifica la inversión sin certeza.","Inversión: $800K. Ahorro potencial (60% de $5.625M directos + $22.5M indirectos = $16.875M): ROI = [(16.875M-0.8M)/0.8M]×100 = +2,009%. El programa es altamente rentable.","El ROI es irrelevante en SST. Solo importa el cumplimiento legal, no los números.","La prima del IMSS no refleja los costos reales; el cálculo no es válido."],
+    correct:1,
+    fb:"✓ Correcto. Costo total actual: $5.625M directos + $22.5M indirectos = $28.125M. Ahorro con 60% de reducción: $16.875M. ROI = [(16.875M − 0.8M) / 0.8M] × 100 = 2,009%. Por cada peso invertido se recuperan ~$21. Este tipo de análisis costo-beneficio es la herramienta más poderosa para conseguir aprobación de la alta dirección para programas preventivos. La OIT (Safety and Health Investment Project) documenta ROIs de 2:1 a 10:1 para programas bien implementados; este caso supera ese rango por la alta siniestralidad inicial."
+  },
+  {
+    q:"La IARC (International Agency for Research on Cancer) clasifica los agentes según su evidencia carcinogénica. ¿Cuál de las siguientes clasificaciones y agentes es INCORRECTA?",
+    opts:["Grupo 1 (Carcinógeno confirmado): Sílice cristalina en minería, Benceno, Asbesto, Cromo VI","Grupo 2A (Probable carcinógeno): Glicofosato, Trabajo nocturno, Diésel (combustión), Plomo inorgánico","Grupo 2B (Posible carcinógeno): Radiofrecuencias (teléfonos), Café (fue removido en 2016), Cloroformo","Grupo 3 (No clasificable): Agua fluorada, Sacarina, Dioxina TCDD"],
+    correct:3,
+    fb:"✓ Correcto. La opción D es INCORRECTA. La Dioxina TCDD (2,3,7,8-tetraclorodibenzo-p-dioxina) es IARC Grupo 1 (carcinógeno confirmado), no Grupo 3. El agua fluorada y la sacarina sí son Grupo 3. Este es el tipo de pregunta crítica en toxicología regulatoria: un error de clasificación puede resultar en sub-protección de trabajadores. La clasificación IARC se actualiza periódicamente (Monografías IARC, vol. 1-130+). El higienista de maestría debe consultar la base de datos IARC Monographs en línea para la clasificación actualizada de cualquier agente."
+  },
+  {
+    q:"¿Cuál es la principal CRÍTICA académica al estándar de ruido de la NOM-011-STPS-2001 (VLE = 90 dB[A]) en comparación con el NIOSH REL (85 dB[A]) y la OIT (Convenio 148: 85 dB[A])?",
+    opts:["La NOM-011 es más estricta que NIOSH y la OIT, lo que genera costos innecesarios a la industria mexicana.","La NOM-011 (90 dB[A]) permite una exposición energéticamente el doble mayor que el NIOSH REL (85 dB[A]), resultando en que trabajadores cumpliendo el estándar mexicano tienen hasta 25% de riesgo de hipoacusia a 40 años de exposición, vs. 8% con el estándar NIOSH.","La NOM-011 solo aplica a ruido continuo; para ruido de impacto usa los mismos criterios que NIOSH, lo que la hace equivalente.","No existe diferencia práctica; la diferencia de 5 dB es trivial en términos de daño auditivo."],
+    correct:1,
+    fb:"✓ Correcto. La diferencia de 5 dB entre 90 y 85 dB(A) representa el DOBLE de energía sonora (escala logarítmica: +3 dB = doble energía; +5 dB ≈ 3.16× la energía). Los estudios NIOSH (1998, Johnson 1978; Suter 2002) demuestran que a 90 dB(A) durante 40 años, el 25% de la población trabajadora desarrolla hipoacusia significativa, vs. solo 8% a 85 dB(A). La NOM-011-STPS-2001 tiene más de 22 años sin actualización y no refleja la evidencia epidemiológica actual. Esta es una de las principales brechas del marco normativo mexicano respecto a estándares internacionales."
+  },
+  {
+    q:"Un higienista ocupacional realiza una evaluación de riesgo ergonómico bajo la NOM-036-1-STPS-2018 en una línea de ensamble y encuentra que el Índice de Levantamiento (IL) calculado con el método NIOSH es de 2.4 para el 80% de la jornada. ¿Qué acción corresponde y bajo qué marco normativo?",
+    ctx:"NIOSH RWL: IL < 1.0 = aceptable | IL 1.0-3.0 = incremento de riesgo, acción correctiva | IL > 3.0 = alto riesgo, intervención urgente. NOM-036-1-STPS-2018 adopta el método NIOSH como referente técnico.",
+    opts:["IL = 2.4 está en la categoría de incremento de riesgo significativo. La NOM-036-1 requiere implementar controles ergonómicos (rediseño de puesto, ayudas mecánicas) y vigilancia médica específica para trastornos musculoesqueléticos. El higienista debe documentar en el IPERC ergonómico.","IL = 2.4 es aceptable porque está por debajo de 3.0. No se requiere ninguna acción.","IL = 2.4 requiere paro inmediato de la operación y reubicación de todos los trabajadores.","El método NIOSH no está reconocido en México; no puede usarse para decisiones normativas bajo la NOM-036."],
+    correct:0,
+    fb:"✓ Correcto. IL = 2.4 cae en la categoría de 'incremento de riesgo' (1.0 < IL ≤ 3.0) según el NIOSH Lifting Equation (2021). La NOM-036-1-STPS-2018 (Factores de Riesgo Ergonómico) reconoce explícitamente el método NIOSH como metodología de evaluación válida (§7.4.2). Con IL de 2.4 durante el 80% de la jornada, las acciones obligatorias incluyen: rediseño del puesto (altura de mesa, peso de objeto, frecuencia), implementación de ayudas mecánicas, capacitación en técnicas seguras y vigilancia médica anual para trastornos musculoesqueléticos. El IPERC ergonómico debe documentarlo y presentarse a la Comisión de SST (CSST, NOM-019-STPS-2011)."
+  }
+];
+
+let qi=0, score=0, answered=false;
+
+function renderQ(){
+  const q = quizData[qi];
+  document.getElementById('qprog').textContent = `Reactivo ${qi+1} de ${quizData.length}`;
+  document.getElementById('qq').textContent = q.q;
+  const ctx = document.getElementById('qctx');
+  if(q.ctx){ ctx.style.display='block'; ctx.textContent = '📋 Contexto: '+q.ctx; }
+  else { ctx.style.display='none'; }
+  document.getElementById('qfb').className='quiz-feedback';
+  document.getElementById('qfb').textContent='';
+  document.getElementById('qbtn-next').disabled=true;
+  document.getElementById('qbtn-check').disabled=false;
+  answered=false;
+  const opts=document.getElementById('qopts');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-opt" data-i="${i}" onclick="selOpt(this)">
+      <div class="quiz-dot"></div><span>${o}</span>
+    </div>`).join('');
+}
+
+function selOpt(el){
+  if(answered)return;
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkQ(){
+  if(answered)return;
+  const sel=document.querySelector('.quiz-opt.selected');
+  if(!sel){alert('Selecciona una opción');return;}
+  answered=true;
+  const idx=parseInt(sel.dataset.i);
+  const correct=quizData[qi].correct;
+  document.querySelectorAll('.quiz-opt').forEach((o,i)=>{
+    if(i===correct)o.classList.add('correct');
+    else if(i===idx&&idx!==correct)o.classList.add('wrong');
+    o.onclick=null;
+  });
+  const fb=document.getElementById('qfb');
+  const ok=idx===correct;
+  if(ok)score++;
+  fb.className='quiz-feedback '+(ok?'qf-ok':'qf-fail');
+  fb.textContent=(ok?'✓ CORRECTO — ':'✗ INCORRECTO — ')+quizData[qi].fb;
+  document.getElementById('qbtn-check').disabled=true;
+  const btn=document.getElementById('qbtn-next');
+  btn.disabled=false;
+  btn.textContent=qi===quizData.length-1?'Ver resultado →':'Siguiente →';
+}
+
+function nextQ(){
+  qi++;
+  if(qi>=quizData.length){showScore();return;}
+  renderQ();
+}
+
+function showScore(){
+  document.getElementById('qbody').style.display='none';
+  const sc=document.getElementById('qscore');
+  sc.classList.add('show');
+  const pct=Math.round(score/quizData.length*100);
+  const ring=document.getElementById('score-ring');
+  ring.style.borderColor=pct>=80?'var(--teal)':pct>=60?'var(--amber)':'var(--rose)';
+  document.getElementById('score-pct').style.color=pct>=80?'var(--teal)':pct>=60?'var(--amber)':'var(--rose)';
+  document.getElementById('score-pct').textContent=pct+'%';
+  let title,msg;
+  if(pct>=90){title='Dominio sobresaliente';msg=`${score}/${quizData.length} correctos. Excelente comprensión de los fundamentos científicos y legales de la higiene ocupacional a nivel maestría.`;}
+  else if(pct>=75){title='Desempeño competente';msg=`${score}/${quizData.length} correctos. Buen nivel con áreas de profundización en los temas donde tuviste errores.`;}
+  else if(pct>=60){title='En desarrollo';msg=`${score}/${quizData.length} correctos. Revisa los temas correspondientes a tus errores y refuerza con las referencias bibliográficas del material.`;}
+  else{title='Requiere refuerzo';msg=`${score}/${quizData.length} correctos. Se recomienda revisar exhaustivamente el material de las Unidades 2 y 3 antes de la evaluación sumativa.`;}
+  document.getElementById('score-title').textContent=title;
+  document.getElementById('score-msg').textContent=msg;
+}
+
+function restartQ(){
+  qi=0;score=0;answered=false;
+  document.getElementById('qscore').classList.remove('show');
+  document.getElementById('qbody').style.display='block';
+  renderQ();
+}
+
+renderQ();
+</script>
+</body>
+</html>
